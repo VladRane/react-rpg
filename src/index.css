@@ -1,0 +1,297 @@
+/* Базовые настройки страницы */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a2e; /* Темно-синий фон */
+    color: #e0e0e0; /* Светлый текст */
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* Затемненный фон */
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8); /* Полупрозрачный черный */
+    display: flex;
+    justify-content: center; /* Центрируем по горизонтали */
+    align-items: center;     /* Центрируем по вертикали */
+    z-index: 1000;           /* Поверх всего */
+}
+
+/* Само белое окно */
+.modal-content {
+    background: #2c3e50;
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid #f1c40f;
+    text-align: center;
+    color: white;
+    min-width: 300px;
+    box-shadow: 0 0 20px rgba(241, 196, 15, 0.5);
+}
+
+/* Класс для скрытия */
+.hidden {
+    display: none !important;
+}
+
+#modal-title {
+    font-size: 32px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* Главный контейнер игры */
+.game-container {
+    text-align: center;
+    padding: 20px;
+    max-width: 900px;
+    width: 100%;
+}
+
+.game-title {
+    color: #ffcc00;
+    text-shadow: 2px 2px 4px #000;
+}
+
+/* Арена, где карточки стоят в ряд */
+.battle-arena {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    gap: 20px;
+}
+
+/* Стили для карточек бойцов */
+.card {
+    background: #16213e;
+    border: 3px solid #0f3460;
+    border-radius: 15px;
+    padding: 20px;
+    width: 30%;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Легкое всплытие при наведении */
+}
+
+/* Рамки для картинок */
+.image-frame {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px; /* Центрирование */
+    border-radius: 50%; /* Делаем круглыми */
+    border: 4px solid #e94560;
+    overflow: hidden; /* Чтобы картинка не вылезала за круг */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0f3460;
+}
+
+/* Настройка твоей картинки героя */
+#hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Чтобы картинка заполнила весь круг и не сплющилась */
+}
+
+/* Стили полосок здоровья */
+.health-bar-container {
+    width: 100%;
+    height: 20px;
+    background-color: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #555;
+    margin-top: 5px;
+}
+
+.health-fill {
+    height: 100%;
+    /* transition делает изменение ширины плавным! */
+    transition: width 0.5s ease-in-out; 
+}
+
+.green { background: linear-gradient(90deg, #4caf50, #8bc34a); }
+.red { background: linear-gradient(90deg, #f44336, #e57373); }
+
+#heal{
+    width: 100px;
+    gap: 20xp;
+    height: 20px;
+    margin-top: 10px;
+    border-radius: 15px;
+}
+
+/* Центральная панель */
+.controls-panel {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#fireball-btn{
+    background: linear-gradient(45deg, #a23f11, #c0392b);
+    border: none;
+    border-radius: 8px;
+}
+/* Кнопка атаки */
+.bytton-style {
+    background: linear-gradient(45deg, #e94560, #c0392b);
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+    transition: transform 0.1s, background 0.3s;
+}
+
+#attack-btn:hover {
+    background: linear-gradient(45deg, #ff6b81, #e74c3c);
+}
+
+#attack-btn:active {
+    transform: scale(0.78); /* Эффект нажатия */
+}
+
+
+/* Журнал боя */
+#battle-log {
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    padding: 10px;
+    height: 200px;
+    overflow-y: auto; /* Прокрутка, если много текста */
+    text-align: left;
+    font-size: 14px;
+    border: 1px solid #444;
+}
+
+#battle-log p {
+    margin: 5px 0;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+}
+
+/* Адаптив для мобильных (если экран узкий, карточки встанут в колонку) */
+@media (max-width: 768px) {
+    .battle-arena {
+        flex-direction: column;
+    }
+    .card, .controls-panel {
+        width: 80%;
+        margin-bottom: 20px;
+    }
+    .controls-panel {
+        order: 2; /* Кнопка будет под карточками */
+    }
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); background-color: #16213e; }
+    25% { transform: translateX(-5px); background-color: #581b1b; } /* Смещение влево + красный фон */
+    50% { transform: translateX(5px); background-color: #581b1b; }  /* Смещение вправо */
+    75% { transform: translateX(-5px); background-color: #16213e; }
+    100% { transform: translateX(0); }
+}
+@keyframes shake-block {
+    0% { transform: translateX(0); background-color: #192a58; }
+    25% { transform: translateX(-5px); background-color: #1e2486; } /* Смещение влево + красный фон */
+    50% { transform: translateX(5px); background-color: #1818b3; }  /* Смещение вправо */
+    75% { transform: translateX(-5px); background-color: #02f021; }
+    100% { transform: translateX(0); }
+}
+.hit-animation {
+    animation: shake 0.5s ease-in-out;
+    border-color: #ff0000; /* Рамка тоже краснеет */
+}
+.block-animation {
+    animation: shake-block 0.5s ease-in-out;
+    border-color: #5cda95;
+}
+
+.winrate{
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+    background-color: #636884;
+    border-radius: 30px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#winRate{
+    font-size: 40px;
+}
+
+#examination{
+    border: none;
+    background-color: #2f13e3;
+    width: 250px;
+    height: 120px;
+    margin-top: 20px;
+    border-radius: 20px;
+    font-size: 40px;
+    transition: transform 0.1s, background 0s;
+}
+
+#examination:active {
+    background-color: #8bc34a;
+    transform: scale(0.9); /* Эффект нажатия */
+}
+
+/* --- МОБИЛЬНАЯ ВЕРСИЯ --- */
+@media (max-width: 768px) {
+    /* Меняем расположение с горизонтального на вертикальное */
+    .battle-arena {
+        flex-direction: column; /* Элементы друг под другом */
+        align-items: center;
+        gap: 20px;
+    }
+
+    /* Карточки героев делаем поменьше */
+    .card {
+        width: 90%; /* Почти во всю ширину экрана */
+        padding: 10px;
+    }
+
+    /* Картинки тоже уменьшаем */
+    .image-frame {
+        height: 150px;
+    }   
+
+    /* Панель управления (кнопки) ставим между героем и врагом или вниз */
+    .controls-panel {
+        order: 2; /* Порядок отображения (если нужно поменять местами) */
+        width: 100%;
+    }
+    
+    /* Делаем кнопки большими, чтобы удобно жать пальцем */
+    button {
+        padding: 15px;
+        font-size: 1.1rem;
+        margin: 5px 0; /* Отступы между кнопками */
+        width: 100%;   /* Кнопки во всю ширину */
+    }
+    
+    /* Журнал боя делаем поменьше, чтобы не занимал пол экрана */
+    #battle-log {
+        height: 100px;
+        font-size: 0.9rem;
+    }
+}
